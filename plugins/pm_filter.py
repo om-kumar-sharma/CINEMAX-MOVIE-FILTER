@@ -136,7 +136,8 @@ def start_markup(user_id=None):
     if perks:
         rows.append(perks)
     rows += [
-        [InlineKeyboardButton('💰 Earn money', callback_data="shortlink_info"), InlineKeyboardButton('🎬 Movie group', url=GROUP_LINK)],
+        [InlineKeyboardButton('🔥 Top Searching', callback_data='top_searching'), InlineKeyboardButton('✨ Upgrade', callback_data='upgrade')],
+        [InlineKeyboardButton('🎬 Movie group', url=GROUP_LINK)],
         [InlineKeyboardButton('📖 Help', callback_data='help'), InlineKeyboardButton('ℹ️ About', callback_data='about')],
         [InlineKeyboardButton('📢 Updates channel', url=UPDATES_CHANNEL_LINK)],
     ]
@@ -859,6 +860,48 @@ async def cb_handler(client: Client, query: CallbackQuery):
     elif query.data == "sinfo":
         await query.answer(text=script.SINFO, show_alert=True)
 
+    elif query.data == "help":
+        buttons = [
+            [InlineKeyboardButton("🔎 How to search", callback_data="help_search")],
+            [InlineKeyboardButton("➕ Add me to your group", url=f"http://t.me/{temp.U_NAME}?startgroup=true")],
+            [InlineKeyboardButton("⟸ Home", callback_data="start"), InlineKeyboardButton("✖️ Close", callback_data="close_data")]
+        ]
+        await query.message.edit_media(
+            InputMediaPhoto(random.choice(START_PICTURES), caption=(
+                "<b>📖 CINEMAX MOVIE FILTER — HELP</b>\\n\\n"
+                "1. Bot को Private में खोलकर Start दबाएँ।\\n"
+                "2. Movie या Series का नाम लिखकर भेजें।\\n"
+                "3. उपलब्ध परिणाम में सही फ़ाइल/Quality चुनें।\\n"
+                "4. Group में इस्तेमाल करने के लिए Bot को Group में जोड़ें और आवश्यक permissions दें।\\n\\n"
+                "<i>नोट: केवल वही मीडिया साझा करें जिसे साझा करने का अधिकार आपके पास है।</i>"
+            ), parse_mode=enums.ParseMode.HTML),
+            reply_markup=InlineKeyboardMarkup(buttons)
+        )
+        return await query.answer()
+    elif query.data == "help_search":
+        await query.answer(
+            "Movie/Series का नाम लिखें। मिले हुए परिणाम में Quality, Language, Year या Season चुनें।",
+            show_alert=True
+        )
+        return
+    elif query.data == "upgrade":
+        buttons = [[InlineKeyboardButton("⟸ Home", callback_data="start"),
+                    InlineKeyboardButton("✖️ Close", callback_data="close_data")]]
+        await query.message.edit_media(
+            InputMediaPhoto(random.choice(START_PICTURES), caption=(
+                "<b>✨ CINEMAX — FREE FEATURES</b>\\n\\n"
+                "इस प्रोजेक्ट में कोई Paid Upgrade या Payment अनिवार्य नहीं रखा जाएगा।\\n"
+                "उपलब्ध सुविधाएँ बिना भुगतान के इस्तेमाल करने के लिए हैं।\\n\\n"
+                "<i>Hosting और बाहरी सेवाओं की free-tier सीमाएँ लागू हो सकती हैं।</i>"
+            ), parse_mode=enums.ParseMode.HTML),
+            reply_markup=InlineKeyboardMarkup(buttons)
+        )
+        return await query.answer()
+    elif query.data == "top_searching":
+        return await query.answer(
+            "Top Searching की गिनती अभी तैयार नहीं है। इसे सही तरीके से जोड़ने के लिए अलग persistent search-statistics सिस्टम बनाना होगा।",
+            show_alert=True
+        )
     elif query.data == "start":
         reply_markup = start_markup(query.from_user.id)
         await query.message.edit_media(
