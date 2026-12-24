@@ -129,7 +129,8 @@ async def count_referral(client, message, is_new):
 
 
 async def send_link(client, message, chat_id, start_arg, delay, settings):
-    link = await get_shortlink(chat_id, f"https://telegram.me/{temp.U_NAME}?start={start_arg}")
+    # CINEMAX delivers the bot deep-link directly; no monetized shortener.
+    link = f"https://telegram.me/{temp.U_NAME}?start={start_arg}"
     btn = [[InlineKeyboardButton('Download now', url=link)]]
     if settings['tutorial']:
         btn.append([InlineKeyboardButton('How to download', url=await get_tutorial(chat_id))])
