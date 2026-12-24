@@ -890,13 +890,15 @@ async def cb_handler(client: Client, query: CallbackQuery):
         return await query.answer()
     elif query.data == "top_searching":
         try:
-            popular = await get_top_searches(10)
+            popular = await get_top_searches(8)
         except Exception as e:
             logger.exception("Could not load top searches: %s", e)
             return await query.answer("Top Searching अभी उपलब्ध नहीं है। Database connection जाँचें।", show_alert=True)
         if popular:
-            rows = [f"<b>{i}. {html.escape(item['query'])}</b> — {item['count']} searches"
-                    for i, item in enumerate(popular, 1)]
+            rows = [
+                f"<b>{i}. {html.escape(item['query'][:60] + ('…' if len(item['query']) > 60 else ''))}</b> — {item['count']} searches"
+                for i, item in enumerate(popular, 1)
+            ]
             caption = "<b>🔥 CINEMAX — TOP SEARCHING</b>\\n\\n" + "\\n".join(rows)
         else:
             caption = "<b>🔥 CINEMAX — TOP SEARCHING</b>\\n\\nअभी तक कोई सफल movie search दर्ज नहीं हुई है।"
