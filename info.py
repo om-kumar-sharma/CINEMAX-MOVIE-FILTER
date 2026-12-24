@@ -72,8 +72,8 @@ COLLECTION_NAME = environ.get('COLLECTION_NAME', 'vjcollection')
 DB_LIMIT_MB = float(environ.get('DB_LIMIT_MB', '450'))
 
 # Premium (paid plans) and Referral (free premium for inviting users) work separately
-PREMIUM_MODE = _flag('PREMIUM_MODE', False)
-REFERRAL_MODE = _flag('REFERRAL_MODE', False)
+PREMIUM_MODE = False  # CINEMAX: paid plans are intentionally disabled
+REFERRAL_MODE = False  # CINEMAX: referral rewards are intentionally disabled
 
 REFERRAL_COUNT = int(environ.get('REFERRAL_COUNT', '20'))  # invites needed for the reward
 REFERRAL_PREMIUM_TIME = environ.get('REFERRAL_PREMIUM_TIME', '1month')  # reward: 1day, 1month ...
@@ -142,7 +142,7 @@ VERIFY_TIME = _duration('VERIFY_TIME', '24hour')  # in seconds
 
 
 # Shortlink Info
-SHORTLINK_MODE = _flag('SHORTLINK_MODE', False) # Set True Or False
+SHORTLINK_MODE = False  # CINEMAX: monetized shortlinks are intentionally disabled
 SHORTLINK_URL = environ.get('SHORTLINK_URL', '')
 SHORTLINK_API = environ.get('SHORTLINK_API', '')
 SHORTLINK_TUTORIAL = environ.get('SHORTLINK_TUTORIAL', '') # How Open Shortner Link Video Link , Channel Link Where You Upload Your Video.
