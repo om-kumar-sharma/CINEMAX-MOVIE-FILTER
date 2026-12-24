@@ -96,14 +96,18 @@ async def save_file(media):
 
 def _save_file(media):
     file_id = unpack_new_file_id(media.file_id)
-    file_name = clean_file_name(media.file_name)
+    caption = getattr(media, 'caption', None)
+    raw_name = getattr(media, 'file_name', None) or (caption.html if caption else None)
+    if not raw_name:
+        raw_name = f"{media.__class__.__name__}_{getattr(media, 'file_unique_id', file_id)}"
+    file_name = clean_file_name(raw_name)
     new_file_name = f"{FILE_PREFIX} {file_name}".strip()
 
     file = {
         'file_id': file_id,
         'file_name': new_file_name,
-        'file_size': media.file_size,
-        'caption': media.caption.html if media.caption else None
+        'file_size': getattr(media, 'file_size', 0) or 0,
+        'caption': caption.html if caption else None
     }
 
     # The very same Telegram file is skipped.
