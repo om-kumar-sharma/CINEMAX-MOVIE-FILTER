@@ -7,17 +7,17 @@
 # Pop-up alerts (ALRT_TXT, OLD_ALRT_TXT, TOP_ALRT_MSG, MVE_NT_FND) are plain text: Telegram shows no HTML there.
 
 class script(object):
-    START_TXT = """<b>✨ Welcome, {}!</b>
+    START_TXT = """<b>🎬 Welcome to CINEMAX MOVIE FILTER, {}!</b>
 
-I'm <b>VJ Filter Bot</b>, your fast movie &amp; series finder 🎬
+Your movie &amp; series search assistant.
 
-<blockquote>🔎 Type any title and I find it instantly
-📂 Millions of files, always ready
-⚡ Quick delivery, clean results</blockquote>
+<blockquote>🔎 Search a movie or series by its title
+📂 Find matching files from the connected library
+⚡ Clear results with available details</blockquote>
 
-<b>➕ Add me to your group</b> and I'll search the moment a member types a name.
+<b>➕ Add me to your group</b> to let members search the library.
 
-💰 <i>Group owners can earn with shortlinks on every download.</i>"""
+<i>Use /help to learn how to search.</i>"""
 
     CLONE_START_TXT = """<b>👋 Hey {}!</b>
 
@@ -25,16 +25,15 @@ I'm <a href='https://t.me/{}'>{}</a> 🤖
 
 <blockquote>🔎 Send me the name of a movie or series and I'll search for it.</blockquote>"""
 
-    ABOUT_TXT = """<b>🤖 About VJ Filter Bot</b>
+    ABOUT_TXT = """<b>🎬 About CINEMAX MOVIE FILTER</b>
 
-<blockquote>🏷 <b>Name</b> ›  <a href='https://t.me/{}'>{}</a>
-👨‍💻 <b>Developer</b> ›  <a href='{}'>Owner</a>
-💞 <b>Best friend</b> ›  <a href='tg://settings'>this person</a>
-📚 <b>Library</b> ›  <a href='https://github.com/kurigram-org/kurigram'>Kurigram</a>
-🐍 <b>Language</b> ›  <a href='https://www.python.org/'>Python 3</a>
-🗄 <b>Database</b> ›  <a href='https://www.mongodb.com/'>MongoDB</a>
-☁️ <b>Server</b> ›  <a href='https://heroku.com'>Heroku</a>
-🏷 <b>Version</b> ›  v2.7.1 (stable)</blockquote>"""
+<blockquote>🏷 <b>Bot</b> ›  <a href='https://t.me/{}'>{}</a>
+👨‍💻 <b>Project</b> ›  <a href='{}'>CINEMAX GitHub</a>
+🔎 <b>Purpose</b> ›  Search the connected media library
+🗄 <b>Database</b> ›  MongoDB
+🐍 <b>Language</b> ›  Python</blockquote>
+
+<i>Only files you are authorized to share should be stored and distributed.</i>"""
 
     CLONE_ABOUT_TXT = """<b>🤖 About this bot</b>
 
