@@ -958,28 +958,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
             reply_markup=reply_markup
         )
     elif query.data == "shortlink_info":
-        btn = [[
-            InlineKeyboardButton("👇Select Your Language 👇", callback_data="laninfo")
-        ],[
-            InlineKeyboardButton("Tamil", callback_data="tamil_info"),
-            InlineKeyboardButton("English", callback_data="english_info"),
-            InlineKeyboardButton("Hindi", callback_data="hindi_info")
-        ],[
-            InlineKeyboardButton("Malayalam", callback_data="malayalam_info"),
-            InlineKeyboardButton("Urdu", callback_data="urdu_info"),
-            InlineKeyboardButton("Bangla", callback_data="bangladesh_info")
-        ],[
-            InlineKeyboardButton("Telugu", callback_data="telugu_info"),
-            InlineKeyboardButton("Kannada", callback_data="kannada_info"),
-            InlineKeyboardButton("Gujarati", callback_data="gujarati_info")
-        ],[
-            InlineKeyboardButton("⟸ Back", callback_data="start")
-        ]]
-        reply_markup = InlineKeyboardMarkup(btn)
-        await query.message.edit_media(
-            InputMediaPhoto(random.choice(START_PICTURES), caption=(script.SHORTLINK_INFO), parse_mode=enums.ParseMode.HTML),
-            reply_markup=reply_markup
-        )
+        return await query.answer("Shortlink monetization is disabled in CINEMAX.", show_alert=True)
     elif query.data.endswith("_info") and query.data[:-5] in LANGUAGE_GUIDES:
         text = getattr(script, query.data[:-5].upper() + "_INFO")
         text = text.replace("{message.from_user.mention}", query.from_user.mention)
@@ -1006,8 +985,8 @@ async def cb_handler(client: Client, query: CallbackQuery):
         # menu) could be looking at a stale value and the toggle would then set it the wrong way.
         settings = await get_settings(grpid)
         new_value = not settings[set_type]
-        if set_type == "is_shortlink" and new_value and not settings.get('shortlink'):
-            return await query.answer(text="First Add Your Shortlink Url And Api By /shortlink Command, Then Turn Me On.", show_alert=True)
+        if set_type == "is_shortlink":
+            return await query.answer("Shortlink monetization is disabled in CINEMAX.", show_alert=True)
         await save_group_settings(grpid, set_type, new_value)
         settings[set_type] = new_value
 
