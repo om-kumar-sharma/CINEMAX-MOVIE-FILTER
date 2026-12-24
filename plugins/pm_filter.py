@@ -136,7 +136,7 @@ def start_markup(user_id=None):
     if perks:
         rows.append(perks)
     rows += [
-        [InlineKeyboardButton('🔥 Top Searching', callback_data='top_searching'), InlineKeyboardButton('✨ Upgrade', callback_data='upgrade')],
+        [InlineKeyboardButton('🔥 Top Searching', callback_data='top_searching'), InlineKeyboardButton('✨ Free Features', callback_data='upgrade')],
         [InlineKeyboardButton('🎬 Movie group', url=GROUP_LINK)],
         [InlineKeyboardButton('📖 Help', callback_data='help'), InlineKeyboardButton('ℹ️ About', callback_data='about')],
         [InlineKeyboardButton('📢 Updates channel', url=UPDATES_CHANNEL_LINK)],
