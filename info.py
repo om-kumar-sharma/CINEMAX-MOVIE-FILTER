@@ -77,19 +77,8 @@ REFERRAL_MODE = False  # CINEMAX: referral rewards are intentionally disabled
 
 REFERRAL_COUNT = int(environ.get('REFERRAL_COUNT', '20'))  # invites needed for the reward
 REFERRAL_PREMIUM_TIME = environ.get('REFERRAL_PREMIUM_TIME', '1month')  # reward: 1day, 1month ...
-PAYMENT_QR = environ.get('PAYMENT_QR', 'https://graph.org/file/ce1723991756e48c35aa1.jpg') # payment code picture url.
-PAYMENT_TEXT = environ.get('PAYMENT_TEXT', """<b>💎 PREMIUM PLANS</b>
-
-<blockquote>🗓 1 week — ₹30
-🗓 1 month — ₹50
-🗓 3 months — ₹120
-🗓 6 months — ₹220</blockquote>
-<b>✨ You get</b>
-<blockquote>✅ No verification
-✅ No shortlinks or ads
-✅ Files delivered directly</blockquote>
-💳 UPI: <code>your-upi@bank</code>
-📸 Pay, then send the screenshot to the admin.""")
+PAYMENT_QR = ''  # CINEMAX: payments are disabled.
+PAYMENT_TEXT = '<b>CINEMAX is free to use; no payment is required.</b>'
 
 
 # Clone Information : If Clone Mode Is True Then Bot Clone Other Bots.
