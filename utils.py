@@ -473,28 +473,11 @@ async def get_tutorial(chat_id):
     settings = await get_settings(chat_id) #fetching settings for group
     return settings.get('tutorial')
         
-async def get_verify_shorted_link(link, url, api):
-    API = api
-    URL = url
-    if URL == "api.shareus.io":
-        url = f'https://{URL}/easy_api'
-        params = {
-            "key": API,
-            "link": link,
-        }
-        try:
-            async with aiohttp.ClientSession() as session:
-                async with session.get(url, params=params, raise_for_status=True, ssl=False) as response:
-                    data = await response.text()
-                    return data
-        except Exception as e:
-            logger.error(e)
-            return link
-    else:
-        shortzy = Shortzy(api_key=API, base_site=URL)
-        link = await shortzy.convert(link)
-        return link
-        
+async def get_verify_shorted_link(link, url="", api=""):
+    """CINEMAX: verification uses the original Telegram deep-link, without ad shorteners."""
+    return link
+
+
 async def check_token(bot, userid, token):
     user = await bot.get_users(userid)
     if not await db.is_user_exist(user.id):
