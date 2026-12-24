@@ -928,7 +928,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
     elif query.data == "about":
         buttons = [[
             InlineKeyboardButton('Support Group', url=GROUP_LINK),
-            InlineKeyboardButton('Source Code', url="https://github.com/VJBots/VJ-FILTER-BOT")
+            InlineKeyboardButton('Source Code', url="https://github.com/om-kumar-sharma/CINEMAX-MOVIE-FILTER")
         ],[
             InlineKeyboardButton('Home', callback_data='start'),
             InlineKeyboardButton('Close', callback_data='close_data')
