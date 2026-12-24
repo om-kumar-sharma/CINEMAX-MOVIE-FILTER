@@ -22,6 +22,7 @@ from database.ia_filterdb import delete_by_query, get_file_details, get_search_r
 from database.filters_mdb import del_all, find_filter, get_filters
 from database.connections_mdb import active_connection, all_connections, delete_connection, make_active, make_inactive
 from database.gfilters_mdb import find_gfilter, get_gfilters, del_allg
+from database.search_stats import record_search, get_top_searches
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.ERROR)
@@ -898,10 +899,24 @@ async def cb_handler(client: Client, query: CallbackQuery):
         )
         return await query.answer()
     elif query.data == "top_searching":
-        return await query.answer(
-            "Top Searching की गिनती अभी तैयार नहीं है। इसे सही तरीके से जोड़ने के लिए अलग persistent search-statistics सिस्टम बनाना होगा।",
-            show_alert=True
+        try:
+            popular = await get_top_searches(10)
+        except Exception as e:
+            logger.exception("Could not load top searches: %s", e)
+            return await query.answer("Top Searching अभी उपलब्ध नहीं है। Database connection जाँचें।", show_alert=True)
+        if popular:
+            rows = [f"<b>{i}. {html.escape(item['query'])}</b> — {item['count']} searches"
+                    for i, item in enumerate(popular, 1)]
+            caption = "<b>🔥 CINEMAX — TOP SEARCHING</b>\\n\\n" + "\\n".join(rows)
+        else:
+            caption = "<b>🔥 CINEMAX — TOP SEARCHING</b>\\n\\nअभी तक कोई सफल movie search दर्ज नहीं हुई है।"
+        buttons = [[InlineKeyboardButton("⟸ Home", callback_data="start"),
+                    InlineKeyboardButton("✖️ Close", callback_data="close_data")]]
+        await query.message.edit_media(
+            InputMediaPhoto(random.choice(START_PICTURES), caption=caption, parse_mode=enums.ParseMode.HTML),
+            reply_markup=InlineKeyboardMarkup(buttons)
         )
+        return await query.answer()
     elif query.data == "start":
         reply_markup = start_markup(query.from_user.id)
         await query.message.edit_media(
@@ -1048,6 +1063,11 @@ async def auto_filter(client, name, msg, reply_msg, ai_search, spoll=False, sett
         search, files, offset, total = spoll
         wanted = {}
         settings = settings or await get_settings(message.chat.id)
+    if not spoll:
+        try:
+            await record_search(search)
+        except Exception as e:
+            logger.warning("Could not record popular search: %s", e)
     key = f"{message.chat.id}-{message.id}"
     req = message.from_user.id if message.from_user else 0
     FRESH[key] = search
