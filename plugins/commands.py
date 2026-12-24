@@ -576,123 +576,18 @@ async def deletemultiplefiles(bot, message):
 @Client.on_message(filters.command("shortlink"))
 async def shortlink(bot, message):
     return await message.reply_text("<b>Shortlink monetization is disabled in CINEMAX.</b>")
-    userid = message.from_user.id if message.from_user else None
-    if not userid:
-        return await message.reply("<b>🕵️ Anonymous admin</b>\n\n<blockquote>Turn off anonymous admin, then send this command again.</blockquote>")
-    chat_type = message.chat.type
-    if chat_type == enums.ChatType.PRIVATE:
-        return await message.reply_text(
-            f"<b>💰 Earn money with your group</b>\n\n"
-            f"Hey {message.from_user.mention}, this command works in groups only.\n\n"
-            f"<b>🚀 How to connect a shortener</b>\n"
-            f"1️⃣ Add me to your group with full admin rights\n"
-            f"2️⃣ Send this in your group:\n"
-            f"<code>/shortlink your_shortener_website your_shortener_api</code>\n\n"
-            f"<b>📌 Example</b>\n<code>/shortlink kpslink.in e3d82cdf8f9f4783c42170b515d1c271fb1c4500</code>\n\n"
-            f"<blockquote>✅ That's it! Enjoy earning 💲\n⭐ Trusted site: https://kpslink.in</blockquote>\n\n"
-            f"❓ Any doubt? Ask here ›  {OWNER_LINK}")
-    elif chat_type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        grpid = message.chat.id
-        title = message.chat.title
-    else:
-        return
-    data = message.text
-    userid = message.from_user.id
-    user = await bot.get_chat_member(grpid, userid)
-    if user.status != enums.ChatMemberStatus.ADMINISTRATOR and user.status != enums.ChatMemberStatus.OWNER and userid not in ADMINS:
-        return await message.reply_text("<b>🚫 No access</b>\n\n<blockquote>Add me to your own group as admin, then try this command there.\nFor more help, message me in PM.</blockquote>")
-    else:
-        pass
-    try:
-        command, shortlink_url, api = data.split()
-    except:
-        return await message.reply_text("<b>⚠️ Command incomplete</b>\n\n<blockquote>Send the shortener website and its API with the command.</blockquote>\n\n<b>📌 Format</b>\n<code>/shortlink kpslink.in e3d82cdf8f9f4783c42170b515d1c271fb1c4500</code>")
-    reply = await message.reply_text("<b>⏳ Please wait…</b>")
-    shortlink_url = re.sub(r"https?://?", "", shortlink_url)
-    shortlink_url = re.sub(r"[:/]", "", shortlink_url)
-    await save_group_settings(grpid, 'shortlink', shortlink_url)
-    await save_group_settings(grpid, 'shortlink_api', api)
-    await save_group_settings(grpid, 'is_shortlink', True)
-    await reply.edit_text(f"<b>✅ Shortlink connected</b>\n\n<blockquote>👥 <b>Group</b> ›  {title}\n🌐 <b>Website</b> ›  <code>{shortlink_url}</code>\n🔑 <b>API</b> ›  <code>{api}</code></blockquote>\n\n💰 You will now earn on every file download.")
-    
+
 @Client.on_message(filters.command("setshortlinkoff"))
 async def offshortlink(bot, message):
-    if not message.from_user:
-        return await message.reply("<b>Turn off anonymous admin, then send this command again.</b>")
-    chat_type = message.chat.type
-    if chat_type == enums.ChatType.PRIVATE:
-        return await message.reply_text("<b>👥 Groups only</b>\n\n<blockquote>Use this command in your own group.</blockquote>")
-    elif chat_type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        grpid = message.chat.id
-    else:
-        return
-    userid = message.from_user.id
-    user = await bot.get_chat_member(grpid, userid)
-    if user.status != enums.ChatMemberStatus.ADMINISTRATOR and user.status != enums.ChatMemberStatus.OWNER and userid not in ADMINS:
-        return await message.reply_text("<b>🚫 No access</b>\n\n<blockquote>Add me to your own group as admin, then try this command there.\nFor more help, message me in PM.</blockquote>")
-    else:
-        pass
-    await save_group_settings(grpid, 'is_shortlink', False)
-    return await message.reply_text("<b>⏸ Shortlink turned off</b>")
-    
+    return await message.reply_text("<b>Shortlink monetization is disabled in CINEMAX.</b>")
+
 @Client.on_message(filters.command("setshortlinkon"))
 async def onshortlink(bot, message):
     return await message.reply_text("<b>Shortlink monetization is disabled in CINEMAX.</b>")
-    if not message.from_user:
-        return await message.reply("<b>Turn off anonymous admin, then send this command again.</b>")
-    chat_type = message.chat.type
-    if chat_type == enums.ChatType.PRIVATE:
-        return await message.reply_text("<b>👥 Groups only</b>\n\n<blockquote>Use this command in your own group.</blockquote>")
-    elif chat_type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        grpid = message.chat.id
-    else:
-        return
-    userid = message.from_user.id
-    user = await bot.get_chat_member(grpid, userid)
-    if user.status != enums.ChatMemberStatus.ADMINISTRATOR and user.status != enums.ChatMemberStatus.OWNER and userid not in ADMINS:
-        return await message.reply_text("<b>🚫 No access</b>\n\n<blockquote>Add me to your own group as admin, then try this command there.\nFor more help, message me in PM.</blockquote>")
-    else:
-        pass
-    settings = await get_settings(grpid)
-    if not settings['shortlink']:
-        return await message.reply_text("<b>⚠️ No shortener yet</b>\n\n<blockquote>Add your shortlink website and API with /shortlink first, then turn it on.</blockquote>")
-    await save_group_settings(grpid, 'is_shortlink', True)
-    return await message.reply_text("<b>✅ Shortlink turned on</b> 💰")
 
 @Client.on_message(filters.command("shortlink_info"))
 async def showshortlink(bot, message):
-    userid = message.from_user.id if message.from_user else None
-    if not userid:
-        return await message.reply("<b>🕵️ Anonymous admin</b>\n\n<blockquote>Turn off anonymous admin, then send this command again.</blockquote>")
-    chat_type = message.chat.type
-    if chat_type == enums.ChatType.PRIVATE:
-        return await message.reply_text(f"<b>👥 Groups only</b>\n\n<blockquote>Hey {message.from_user.mention}, try this command in your own group.</blockquote>")
-    elif chat_type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        grpid = message.chat.id
-    else:
-        return
-    chat_id=message.chat.id
-    userid = message.from_user.id
-    user = await bot.get_chat_member(grpid, userid)
-    if user.status != enums.ChatMemberStatus.ADMINISTRATOR and user.status != enums.ChatMemberStatus.OWNER and userid not in ADMINS:
-        return await message.reply_text("<b>🚫 Admins only</b>\n\n<blockquote>This command works for the group owner and admins.</blockquote>")
-    else:
-        settings = await get_settings(chat_id) #fetching settings for group
-        if 'shortlink' in settings.keys() and 'tutorial' in settings.keys():
-            su = settings['shortlink']
-            sa = settings['shortlink_api']
-            st = settings['tutorial']
-            return await message.reply_text(f"<b>💰 Earning setup</b>\n\n<blockquote>🌐 <b>Website</b> ›  <code>{su}</code>\n🔑 <b>API</b> ›  <code>{sa}</code>\n🎬 <b>Tutorial</b> ›  <code>{st}</code></blockquote>")
-        elif 'shortlink' in settings.keys() and 'tutorial' not in settings.keys():
-            su = settings['shortlink']
-            sa = settings['shortlink_api']
-            return await message.reply_text(f"<b>💰 Earning setup</b>\n\n<blockquote>🌐 <b>Website</b> ›  <code>{su}</code>\n🔑 <b>API</b> ›  <code>{sa}</code>\n🎬 <b>Tutorial</b> ›  not connected</blockquote>\n\n💡 Add one with /set_tutorial")
-        elif 'shortlink' not in settings.keys() and 'tutorial' in settings.keys():
-            st = settings['tutorial']
-            return await message.reply_text(f"<b>💰 Earning setup</b>\n\n<blockquote>🌐 <b>Website</b> ›  not connected\n🎬 <b>Tutorial</b> ›  <code>{st}</code></blockquote>\n\n💡 Connect a shortener with /shortlink")
-        else:
-            return await message.reply_text("<b>💰 Earning setup</b>\n\n<blockquote>🌐 Shortener ›  not connected\n🎬 Tutorial ›  not connected</blockquote>\n\n💡 Use /shortlink and /set_tutorial")
-        
+    return await message.reply_text("<b>Shortlink monetization is disabled in CINEMAX.</b>")
 
 @Client.on_message(filters.command("set_tutorial"))
 async def settutorial(bot, message):
