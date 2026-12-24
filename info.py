@@ -93,7 +93,7 @@ PAYMENT_TEXT = environ.get('PAYMENT_TEXT', """<b>💎 PREMIUM PLANS</b>
 
 
 # Clone Information : If Clone Mode Is True Then Bot Clone Other Bots.
-CLONE_MODE = _flag('CLONE_MODE', False) # Set True or False
+CLONE_MODE = False  # CINEMAX: clone feature is intentionally disabled
 PUBLIC_FILE_CHANNEL = environ.get('PUBLIC_FILE_CHANNEL', '') # Public Channel Username Without @ or without https://t.me/ and only the MAIN bot must be admin (clone bots need not be).
 
 
