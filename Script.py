@@ -76,25 +76,6 @@ Hey <b>{user}</b>, you're all set 🎉
 
 <blockquote>⏳ Access for the next <b>{time}</b></blockquote>"""
 
-    MYPLAN_TXT = """<b>💎 YOUR PREMIUM</b>
-
-<blockquote>⏳ <b>Time left</b> ›  {left}
-📅 <b>Expires</b> ›  {expiry}</blockquote>"""
-
-    NOPLAN_TXT = """<b>💤 NO ACTIVE PREMIUM</b>
-
-Go premium for no verification, no ads and instant files ⚡
-
-Pick an option below 👇"""
-
-    TRIAL_TXT = """<b>🎉 TRIAL STARTED</b>
-
-<blockquote>💎 Premium is on for <b>5 minutes</b>. Enjoy!</blockquote>"""
-
-    TRIAL_USED_TXT = """<b>⚠️ Trial already used</b>
-
-Tap below to see the premium plans 💎"""
-
     LOG_TEXT_G = """<b>#NewGroup</b> 🆕
 
 <blockquote>👥 <b>Group</b> ›  {}  (<code>{}</code>)
