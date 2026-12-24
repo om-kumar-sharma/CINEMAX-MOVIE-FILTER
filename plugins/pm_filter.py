@@ -80,11 +80,10 @@ def settings_keyboard(settings, grp_id):
         row('Auto-Delete', 'auto_delete', '5 Mins' if settings["auto_delete"] else '✘ Oғғ'),
         row('Auto-Filter', 'auto_ffilter', onoff('auto_ffilter')),
         row('Max Buttons', 'max_btn', '10' if settings["max_btn"] else f'{BUTTONS_PER_PAGE}'),
-        row('ShortLink', 'is_shortlink', onoff('is_shortlink')),
     ])
 
 
-TOGGLES = ('button', 'file_secure', 'tmdb', 'spell_check', 'welcome', 'auto_delete', 'auto_ffilter', 'max_btn', 'is_shortlink')
+TOGGLES = ('button', 'file_secure', 'tmdb', 'spell_check', 'welcome', 'auto_delete', 'auto_ffilter', 'max_btn')
 
 
 async def may_manage(client, grp_id, user_id):
@@ -641,9 +640,6 @@ async def cb_handler(client: Client, query: CallbackQuery):
         file, settings = await asyncio.gather(get_file_details(file_id), get_settings(query.message.chat.id))
         if not file:
             return await query.answer('Nᴏ sᴜᴄʜ ғɪʟᴇ ᴇxɪsᴛ.')
-        if settings['is_shortlink'] and not await db.has_premium_access(query.from_user.id):
-            temp.SHORT[query.from_user.id] = query.message.chat.id
-            ident = "short"
         return await query.answer(url=f"https://telegram.me/{temp.U_NAME}?start={ident}_{file_id}")
 
     elif query.data.startswith("sendfiles"):
@@ -653,13 +649,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
         settings = await get_settings(query.message.chat.id)
         pre = 'allfilesp' if settings['file_secure'] else 'allfiles'
         try:
-            if settings['is_shortlink'] and not await db.has_premium_access(query.from_user.id):
-                await query.answer(url=f"https://telegram.me/{temp.U_NAME}?start=sendfiles1_{key}")
-            elif settings['is_shortlink'] and await db.has_premium_access(query.from_user.id):
-                await query.answer(url=f"https://telegram.me/{temp.U_NAME}?start={pre}_{key}")
-                return 
-            else:
-                await query.answer(url=f"https://telegram.me/{temp.U_NAME}?start={pre}_{key}")
+            await query.answer(url=f"https://telegram.me/{temp.U_NAME}?start={pre}_{key}")
                 
             
                 
