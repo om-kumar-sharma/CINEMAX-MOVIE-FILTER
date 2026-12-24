@@ -1032,11 +1032,11 @@ async def auto_filter(client, name, msg, reply_msg, ai_search, spoll=False, sett
         search, files, offset, total = spoll
         wanted = {}
         settings = settings or await get_settings(message.chat.id)
-    if not spoll:
-        try:
-            await record_search(search)
-        except Exception as e:
-            logger.warning("Could not record popular search: %s", e)
+    # Count each successful initial or spell-corrected search once; pagination does not call auto_filter.
+    try:
+        await record_search(search)
+    except Exception as e:
+        logger.warning("Could not record popular search: %s", e)
     key = f"{message.chat.id}-{message.id}"
     req = message.from_user.id if message.from_user else 0
     FRESH[key] = search
