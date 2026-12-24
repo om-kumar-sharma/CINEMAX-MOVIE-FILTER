@@ -330,8 +330,6 @@ async def start(client, message):
             return await message.reply_text(text="<b>Please Search Again in Group</b>")
         settings = await get_settings(chat_id)
         pre = 'filep' if settings['file_secure'] else 'file'
-        if settings['is_shortlink'] and not await db.has_premium_access(user):
-            return await send_link(client, message, chat_id, f"{pre}_{file_id}", 1200, settings)
     user = message.from_user.id
     files_ = await get_file_details(file_id)           
     if not files_:
@@ -576,6 +574,7 @@ async def deletemultiplefiles(bot, message):
 
 @Client.on_message(filters.command("shortlink"))
 async def shortlink(bot, message):
+    return await message.reply_text("<b>Shortlink monetization is disabled in CINEMAX.</b>")
     userid = message.from_user.id if message.from_user else None
     if not userid:
         return await message.reply("<b>🕵️ Anonymous admin</b>\n\n<blockquote>Turn off anonymous admin, then send this command again.</blockquote>")
@@ -637,6 +636,7 @@ async def offshortlink(bot, message):
     
 @Client.on_message(filters.command("setshortlinkon"))
 async def onshortlink(bot, message):
+    return await message.reply_text("<b>Shortlink monetization is disabled in CINEMAX.</b>")
     if not message.from_user:
         return await message.reply("<b>Turn off anonymous admin, then send this command again.</b>")
     chat_type = message.chat.type
