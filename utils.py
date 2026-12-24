@@ -523,7 +523,7 @@ async def check_verification(bot, userid):
 
 async def send_all(bot, userid, files, ident, chat_id, user_name, query):
     settings = await get_settings(chat_id)
-    ENABLE_SHORTLINK = bool(settings.get('is_shortlink', False))
+    ENABLE_SHORTLINK = False  # CINEMAX: ignore any legacy per-group shortlink setting and deliver files directly.
     try:
         if ENABLE_SHORTLINK:
             for file in files:
